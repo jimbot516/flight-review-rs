@@ -30,3 +30,35 @@
   --color-status-warning: #F59E0B;
   --color-status-critical: #EF4444;
 }
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-feature-settings: 'cv01', 'ss03';
+    text-rendering: optimizeLegibility;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 34rem),
+      linear-gradient(135deg, #f8fafc 0%, #eef2ff 45%, #f8fafc 100%);
+    color: #0f172a;
+  }
+
+  .dark body {
+    background-color: #08090a;
+    background-image:
+      radial-gradient(circle at top left, rgba(94, 106, 210, 0.22), transparent 34rem),
+      radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.12), transparent 30rem);
+    color: #f7f8f8;
+  }
+
+  ::selection {
+    background: rgba(14, 165, 233, 0.24);
+  }
+}

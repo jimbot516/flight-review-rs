@@ -52,51 +52,51 @@
 </script>
 
 <div>
-	<h2 class="text-base font-semibold text-gray-900 mb-4">Recent Uploads</h2>
+	<div class="mb-5 flex items-center justify-between gap-4">
+		<div>
+			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Activity</p>
+			<h2 class="mt-1 text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-[#f7f8f8]">Recent uploads</h2>
+		</div>
+		<a href="/browse" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-sky-200 hover:text-sky-700 dark:border-white/10 dark:bg-[#191a1b] dark:text-slate-300 dark:hover:text-white">Browse all</a>
+	</div>
 
 	{#if loading}
-		<div class="flex justify-center py-8">
+		<div class="flex justify-center py-10">
 			<LoadingSpinner size="md" />
 		</div>
 	{:else if error}
-		<p class="text-sm text-gray-500 py-4">{error}</p>
+		<p class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-5 text-sm text-slate-500 dark:border-white/8 dark:bg-[#101114] dark:text-slate-400">{error}</p>
 	{:else if logs.length === 0}
-		<p class="text-sm text-gray-500 py-4">No logs uploaded yet.</p>
+		<p class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-8 text-center text-sm text-slate-500 dark:border-white/10 dark:bg-[#101114] dark:text-slate-400">No logs uploaded yet.</p>
 	{:else}
-		<ul role="list" class="divide-y divide-gray-100">
+		<ul role="list" class="space-y-2.5">
 			{#each logs as log (log.id)}
 				{@const loc = parseLocation(log.location_name)}
 				<li>
-					<a
-						href="/log/{log.id}"
-						class="flex items-center gap-x-3 py-3 hover:bg-gray-50 rounded-md px-3 -mx-3 cursor-pointer"
-					>
-						<!-- Vehicle icon -->
-						<img src={vehicleIconPath(log.vehicle_type)} alt={log.vehicle_type ?? ''} class="size-8 opacity-60 shrink-0" />
-
-						<!-- Info -->
-						<div class="min-w-0 flex-1">
-							<div class="flex items-center gap-x-2">
-								<p class="text-sm font-semibold text-gray-900">{log.vehicle_type || log.sys_name || 'Unknown'}</p>
-								{#if log.ver_hw}
-									<span class="inline-flex items-center rounded-md bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600">{getHardwareName(log.ver_hw)}</span>
-								{/if}
-							</div>
-							<p class="mt-0.5 text-xs text-gray-500">{log.ver_sw_release_str || 'Unknown version'} · {formatDuration(log.flight_duration_s)}</p>
+					<a href="/log/{log.id}" class="group flex items-center gap-x-3 rounded-2xl border border-transparent bg-white/70 p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200/70 hover:shadow-md dark:bg-[#101114] dark:hover:border-[#7170ff]/25">
+						<div class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 ring-1 ring-slate-200/70 dark:bg-[#191a1b] dark:ring-white/8">
+							<img src={vehicleIconPath(log.vehicle_type)} alt={log.vehicle_type ?? ''} class="size-7 opacity-70 dark:invert" />
 						</div>
 
-						<!-- Location -->
+						<div class="min-w-0 flex-1">
+							<div class="flex items-center gap-x-2">
+								<p class="truncate text-sm font-semibold text-slate-950 dark:text-slate-100">{log.vehicle_type || log.sys_name || 'Unknown'}</p>
+								{#if log.ver_hw}
+									<span class="hidden items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500 ring-1 ring-slate-200 sm:inline-flex dark:bg-[#191a1b] dark:text-slate-400 dark:ring-white/8">{getHardwareName(log.ver_hw)}</span>
+								{/if}
+							</div>
+							<p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-500">{log.ver_sw_release_str || 'Unknown version'} · {formatDuration(log.flight_duration_s)}</p>
+						</div>
+
 						<div class="shrink-0 text-right">
 							{#if loc}
-								<div class="flex items-center gap-1.5 justify-end">
+								<div class="flex items-center justify-end gap-1.5">
 									{#if loc.flag}<span class="text-sm">{loc.flag}</span>{/if}
-									<span class="text-xs text-gray-700">{loc.city ?? loc.country}</span>
+									<span class="max-w-24 truncate text-xs font-medium text-slate-700 dark:text-slate-300">{loc.city ?? loc.country}</span>
 								</div>
 							{/if}
-							<p class="text-[10px] text-gray-400 mt-0.5 flex items-center gap-1 justify-end">
-								<svg class="size-3" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-									<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-								</svg>
+							<p class="mt-1 flex items-center justify-end gap-1 text-[10px] text-slate-400 dark:text-slate-500">
+								<svg class="size-3" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
 								{formatRelativeTime(log.created_at)}
 							</p>
 						</div>
@@ -104,8 +104,5 @@
 				</li>
 			{/each}
 		</ul>
-		<div class="mt-3 text-center">
-			<a href="/browse" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">Browse all flights &rarr;</a>
-		</div>
 	{/if}
 </div>

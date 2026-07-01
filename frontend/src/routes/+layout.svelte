@@ -78,7 +78,7 @@
 	<NavBar currentPath={page.url.pathname} />
 {/if}
 
-<main class="{isLogViewer ? '' : 'lg:pl-72 overflow-x-hidden'}">
+<main class="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.14),transparent_34rem),linear-gradient(135deg,#f8fafc_0%,#eef2ff_45%,#f8fafc_100%)] dark:bg-[#08090a] {isLogViewer ? '' : 'lg:pl-72 overflow-x-hidden'}">
 	{@render children()}
 </main>
 
