@@ -14,7 +14,7 @@
 			<!-- Indeterminate spinner for conversion phase -->
 			<div class="flex justify-center mb-4">
 				<svg
-					class="animate-spin size-8 text-indigo-500"
+					class="animate-spin size-8 text-red-500"
 					xmlns="http://www.w3.org/2000/svg"
 					fill="none"
 					viewBox="0 0 24 24"
@@ -35,7 +35,7 @@
 			<p class="text-sm font-medium text-gray-700 mb-3">Uploading... {Math.round(progress)}%</p>
 			<div class="w-full bg-gray-200 rounded-full h-2.5">
 				<div
-					class="bg-indigo-500 h-2.5 rounded-full transition-all duration-300"
+					class="bg-red-500 h-2.5 rounded-full transition-all duration-300"
 					style="width: {progress}%"
 				></div>
 			</div>

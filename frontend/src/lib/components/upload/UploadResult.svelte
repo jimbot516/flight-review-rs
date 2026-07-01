@@ -110,7 +110,7 @@
 	<div class="flex items-center gap-3">
 		<a
 			href="/log/{result.id}"
-			class="rounded-md bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
+			class="rounded-md bg-red-500 px-4 py-2 text-sm font-semibold text-white hover:bg-red-400 focus:outline-2 focus:outline-offset-2 focus:outline-red-500"
 		>
 			View Log
 		</a>

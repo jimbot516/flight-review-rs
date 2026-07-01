@@ -31,8 +31,8 @@
 	<button
 		type="button"
 		class="flex w-full justify-center rounded-lg border-2 border-dashed px-6 py-8 sm:py-16 transition-colors cursor-pointer {isDragOver
-			? 'border-indigo-500 bg-indigo-50'
-			: 'border-gray-300 hover:border-indigo-500/50'}"
+			? 'border-red-500 bg-red-50'
+			: 'border-gray-300 hover:border-red-500/50'}"
 		ondragover={(e) => {
 			e.preventDefault();
 			isDragOver = true;
@@ -59,7 +59,7 @@
 				/>
 			</svg>
 			<div class="mt-4 flex text-sm/6 text-gray-600">
-				<span class="font-semibold text-indigo-400 hover:text-indigo-300">Click to upload</span>
+				<span class="font-semibold text-red-400 hover:text-red-300">Click to upload</span>
 				<span class="pl-1">or drag and drop</span>
 			</div>
 			<p class="text-xs/5 text-gray-500 mt-1">ULog files up to 500 MB</p>

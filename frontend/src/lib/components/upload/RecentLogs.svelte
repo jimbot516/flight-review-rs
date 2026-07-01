@@ -105,7 +105,7 @@
 			{/each}
 		</ul>
 		<div class="mt-3 text-center">
-			<a href="/browse" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">Browse all flights &rarr;</a>
+			<a href="/browse" class="text-sm font-medium text-red-600 hover:text-red-500">Browse all flights &rarr;</a>
 		</div>
 	{/if}
 </div>
