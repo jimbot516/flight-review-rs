@@ -24,7 +24,7 @@
 
 	let loading = $state(true);
 	let error = $state<string | null>(null);
-	let plotHeight = $state(460);
+	let plotHeight = $state(580);
 	let lastWidth = 0;
 
 	// Cached series data (raw, in north/east meters). Re-rendered on resize.
@@ -455,7 +455,7 @@
 				for (const entry of entries) {
 					const w = entry.contentRect.width;
 					if (w > 0) {
-						plotHeight = w < 640 ? 280 : 460;
+						plotHeight = w < 640 ? 360 : 580;
 						render(w);
 					}
 				}

@@ -35,7 +35,7 @@
 
 	let loading = $state(true);
 	let error = $state<string | null>(null);
-	let plotHeight = $state(300);
+	let plotHeight = $state(400);
 
 	// Guard against infinite loops when syncing scales
 	let settingScale = false;
@@ -95,7 +95,7 @@
 			// clientWidth is the post-layout, clip-aware inner width, so the plot
 			// is never created wider than the column actually allows.
 			const containerWidth = measuredWidth();
-			plotHeight = containerWidth < 640 ? 180 : 300;
+			plotHeight = containerWidth < 640 ? 260 : 400;
 
 			// Destroy previous chart if any
 			if (uplot) {
@@ -170,7 +170,7 @@
 					if (!uplot) return;
 					const w = measuredWidth();
 					if (w > 0 && w !== uplot.width) {
-						plotHeight = w < 640 ? 180 : 300;
+						plotHeight = w < 640 ? 260 : 400;
 						uplot.setSize({ width: w, height: plotHeight });
 					}
 				});
@@ -215,7 +215,7 @@
 				for (const entry of entries) {
 					const w = entry.contentRect.width;
 					if (w > 0) {
-						plotHeight = w < 640 ? 180 : 300;
+						plotHeight = w < 640 ? 260 : 400;
 						if (uplot) {
 							uplot.setSize({ width: w, height: plotHeight });
 						}

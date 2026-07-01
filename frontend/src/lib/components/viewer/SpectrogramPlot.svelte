@@ -26,7 +26,7 @@
 
 	let loading = $state(true);
 	let error = $state<string | null>(null);
-	let plotHeight = $state(300);
+	let plotHeight = $state(400);
 	let lastWidth = 0;
 
 	// Computed once on data load, re-rendered on resize
@@ -323,7 +323,7 @@
 				for (const entry of entries) {
 					const w = entry.contentRect.width;
 					if (w > 0) {
-						plotHeight = w < 640 ? 220 : 300;
+						plotHeight = w < 640 ? 280 : 400;
 						render(w);
 					}
 				}
